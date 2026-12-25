@@ -59,11 +59,15 @@ const defaultAppOrigin = (
   railwayExternalUrl ||
   'http://localhost:5173'
 ).replace(/\/+$/, '');
-const defaultHost =
+const rawHost = (
   process.env.HOST ||
   (process.env.RENDER === 'true' || Boolean(process.env.RAILWAY_ENVIRONMENT) || isProd
     ? '0.0.0.0'
-    : '127.0.0.1');
+    : '127.0.0.1')
+).trim();
+// Railway injects HOST=[::] for IPv6 dual-stack binding, which Node's net.listen rejects unless brackets are stripped.
+const defaultHost =
+  rawHost.startsWith('[') && rawHost.endsWith(']') ? rawHost.slice(1, -1) : rawHost;
 
 export const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
