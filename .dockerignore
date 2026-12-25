@@ -1,8 +1,8 @@
 node_modules
-dist
-dist-server
-data
-storage
+/dist
+/dist-server
+/data
+/storage
 .env
 .env.local
 *.log
