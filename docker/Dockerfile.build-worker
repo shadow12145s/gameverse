@@ -1,0 +1,29 @@
+# Isolated Build Worker Container for Untrusted GitHub Browser Game Builds
+# NEVER run untrusted `npm install` or build commands on the primary GAMEVERSE application server.
+# Deploy this container on an isolated network (egress restricted after fetch, no secrets mounted,
+# strict CPU/memory/PID/timeout caps, read-only rootfs except /work).
+
+FROM node:22-alpine AS worker
+
+# Create unprivileged user
+RUN addgroup -S builder && adduser -S builder -G builder
+
+WORKDIR /work
+RUN chown builder:builder /work
+
+USER builder
+
+# Drop network/env secrets in runtime invocation:
+# docker run --rm \
+#   --network=none \
+#   --cpus="1.0" \
+#   --memory="1g" \
+#   --pids-limit="128" \
+#   --read-only \
+#   --tmpfs /tmp:size=256m \
+#   --mount type=bind,src=/host/sandbox/job-id/src,dst=/work/src,readonly \
+#   --mount type=bind,src=/host/sandbox/job-id/out,dst=/work/out \
+#   gameverse-build-worker:latest sh -c "cd /work/src && npm ci --ignore-scripts && npm run build"
+
+ENTRYPOINT ["sh", "-c"]
+CMD ["echo 'Pass build command via isolated worker orchestrator'"]

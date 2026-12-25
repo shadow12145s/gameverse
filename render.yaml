@@ -1,0 +1,34 @@
+# GAMEVERSE v2.0 — Render Blueprint Specification
+# Connects directly to GitHub (shadow12145s/gameverse).
+# Uses Docker with Node 22.13+ so built-in `node:sqlite` runs reliably with zero flags.
+services:
+  - type: web
+    name: gameverse-v2
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: owner@gameverse.local
+      - key: ADMIN_DISPLAY_NAME
+        value: GameVerse Owner
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SQLITE_DB_PATH
+        value: /app/data/gameverse.sqlite
+      - key: STORAGE_DRIVER
+        value: local
+      - key: STORAGE_ROOT
+        value: /app/storage
