@@ -51,52 +51,29 @@ const PLATFORMS = [
   { id: 'plat_tablet', slug: 'tablet', name: 'Tablet', icon: 'Tablet' },
 ];
 
-// Initial 4 game listings — configured with the owner-provided live URLs.
+// Initial 4 game listings — configured with the owner-provided live URLs & real GitHub repos from shadow12145s.
 // Metadata & iframe header verdicts come strictly from live server-side checks:
 // - PIXEL KOMBAT 3, VELOCITY RUSH, SNOW BROS returned HTTP 200 with no frame-blocking headers.
 // - LAST ZONE declares `User-agent: * / Disallow: /` in robots.txt, so automated fetch was skipped honestly.
+// - Snow Bros GitHub repo is NOT present under shadow12145s, so repoUrl stays null (never invented).
 const INITIAL_GAMES = [
-  {
-    id: 'game_last_zone',
-    slug: 'last-zone',
-    title: 'LAST ZONE',
-    shortDescription: '3D Action Battle Royale online experience.',
-    description:
-      'LAST ZONE is a 3D Action Battle Royale game linked directly from the owner-provided URL. Its robots.txt specifies Disallow: /, so automated metadata scraping was skipped to respect site policy. Players can launch via the player screen or open the original website directly.',
-    gameType: '3D Action',
-    categorySlug: 'battle-royale',
-    developerName: 'GAMEVERSE Studio',
-    isFeatured: 1,
-    isTrending: 1,
-    tags: ['3D Action', 'Battle Royale', 'Online'],
-    controls: 'Keyboard & mouse on desktop; touch controls where supported by the game.',
-    platforms: ['plat_desktop', 'plat_android', 'plat_ios', 'plat_tablet'],
-    url: 'https://last-zone-online-8pxc.onrender.com/',
-    websiteDomain: 'last-zone-online-8pxc.onrender.com',
-    faviconUrl: null,
-    availabilityStatus: 'PENDING_VERIFICATION',
-    launchMode: 'AUTO_FALLBACK',
-    iframePermitted: null as boolean | null,
-    lastHttpStatus: null as number | null,
-    robotsNote: 'robots.txt disallows automated metadata fetching (Disallow: /); verify iframe visually or use External Launch.',
-    verifiedAt: null as string | null,
-  },
   {
     id: 'game_pixel_kombat_3',
     slug: 'pixel-kombat-3',
     title: 'PIXEL KOMBAT 3',
-    shortDescription: 'Premium multi-platform arcade launcher for Mobile, PC, and TV.',
+    shortDescription: 'Original 2D pixel-art arcade fighting game — Mobile, PC & TV editions.',
     description:
-      'PIXEL KOMBAT 3 — Select Your Edition. Premium Multi-Platform Arcade Launcher for Mobile, PC, and TV. Verified HTTP 200 with no X-Frame-Options or CSP frame-ancestors restrictions detected.',
+      'PIXEL KOMBAT 3 — original 2D pixel-art arcade fighting game with a premium multi-platform arcade launcher for Mobile, PC, and TV. Verified HTTP 200 with no X-Frame-Options or CSP frame-ancestors restrictions detected.',
     gameType: 'Multiplayer / Fighting',
     categorySlug: 'fighting',
     developerName: 'GAMEVERSE Studio',
     isFeatured: 1,
     isTrending: 1,
-    tags: ['Fighting', 'Multiplayer', 'Pixel Art', 'Arcade'],
+    tags: ['Fighting', 'Multiplayer', 'Pixel Art', 'Arcade', '2D'],
     controls: 'Keyboard/gamepad on desktop & TV; touch controls on mobile.',
     platforms: ['plat_desktop', 'plat_android', 'plat_ios', 'plat_tablet'],
     url: 'https://shadow12145s.github.io/pixel-kombat-3/editions/',
+    repoUrl: 'https://github.com/shadow12145s/pixel-kombat-3' as string | null,
     websiteDomain: 'shadow12145s.github.io',
     faviconUrl: 'https://shadow12145s.github.io/favicon.ico',
     availabilityStatus: 'VERIFIED_LIVE',
@@ -110,18 +87,19 @@ const INITIAL_GAMES = [
     id: 'game_racing_game',
     slug: 'velocity-rush',
     title: 'VELOCITY RUSH',
-    shortDescription: 'VELOCITY RUSH 5.1 — Next-Gen Car Racing experience.',
+    shortDescription: 'Futuristic 4-player browser car racing game (Three.js, Node, Socket.IO).',
     description:
-      'VELOCITY RUSH 5.1 — Next-Gen Racing. Verified HTTP 200 with no X-Frame-Options or CSP frame-ancestors restrictions detected. Available inside the sandboxed GAMEVERSE player or on its original website.',
+      'VELOCITY RUSH 5.1 — Next-Gen futuristic 4-player browser racing game built with Three.js, Node.js, and Socket.IO. Verified HTTP 200 with no X-Frame-Options or CSP frame-ancestors restrictions detected.',
     gameType: 'Car Racing',
     categorySlug: 'racing',
     developerName: 'GAMEVERSE Studio',
     isFeatured: 1,
     isTrending: 1,
-    tags: ['Car Racing', 'Speed', 'Next-Gen', 'Arcade'],
+    tags: ['Car Racing', 'Three.js', 'Multiplayer', 'Socket.IO'],
     controls: 'Keyboard arrows/WASD on desktop; touch steering where supported.',
     platforms: ['plat_desktop', 'plat_android', 'plat_ios', 'plat_tablet'],
     url: 'https://velocity-rush-cg55.onrender.com/',
+    repoUrl: 'https://github.com/shadow12145s/velocity-rush' as string | null,
     websiteDomain: 'velocity-rush-cg55.onrender.com',
     faviconUrl: 'https://velocity-rush-cg55.onrender.com/favicon.ico',
     availabilityStatus: 'VERIFIED_LIVE',
@@ -135,9 +113,9 @@ const INITIAL_GAMES = [
     id: 'game_snow_man',
     slug: 'snow-bros',
     title: 'SNOW BROS',
-    shortDescription: 'Snow Bros — Classic 1990 Arcade & Online Co-op.',
+    shortDescription: 'Classic 1990 snow-themed arcade & online co-op experience.',
     description:
-      'Snow Bros — Classic 1990 Arcade & Online Co-op. Verified HTTP 200 with no X-Frame-Options or CSP frame-ancestors restrictions detected. Launch directly inside GAMEVERSE or open the original website.',
+      'Snow Bros — Classic 1990 Arcade & Online Co-op. Verified HTTP 200 with no X-Frame-Options or CSP frame-ancestors restrictions detected. Launch directly inside GAMEVERSE or open the original website. (GitHub repository URL can be added in Admin Dashboard.)',
     gameType: 'Snow-themed Arcade',
     categorySlug: 'adventure',
     developerName: 'GAMEVERSE Studio',
@@ -147,6 +125,7 @@ const INITIAL_GAMES = [
     controls: 'Keyboard/gamepad on desktop; touch controls on mobile.',
     platforms: ['plat_desktop', 'plat_android', 'plat_ios', 'plat_tablet'],
     url: 'https://snow-bros-arcade-sg-y6ia.onrender.com/',
+    repoUrl: null as string | null,
     websiteDomain: 'snow-bros-arcade-sg-y6ia.onrender.com',
     faviconUrl: 'https://snow-bros-arcade-sg-y6ia.onrender.com/favicon.ico',
     availabilityStatus: 'VERIFIED_LIVE',
@@ -155,6 +134,32 @@ const INITIAL_GAMES = [
     lastHttpStatus: 200,
     robotsNote: 'robots.txt permits fetching this path.',
     verifiedAt: '2026-12-25T10:11:23.000Z',
+  },
+  {
+    id: 'game_last_zone',
+    slug: 'last-zone',
+    title: 'LAST ZONE',
+    shortDescription: 'Playable 3D Battle Royale on Veyron Island (Three.js + Rapier 3D + Vite).',
+    description:
+      'LAST ZONE V1.0 — Playable 3D Battle Royale on Veyron Island built with Three.js, Rapier 3D, and Vite. Its robots.txt specifies Disallow: /, so automated metadata scraping was skipped to respect site policy. Players can launch via the player screen or open the original website directly.',
+    gameType: '3D Action',
+    categorySlug: 'battle-royale',
+    developerName: 'GAMEVERSE Studio',
+    isFeatured: 1,
+    isTrending: 1,
+    tags: ['3D Action', 'Battle Royale', 'Three.js', 'Rapier 3D'],
+    controls: 'Keyboard & mouse on desktop; touch controls where supported by the game.',
+    platforms: ['plat_desktop', 'plat_android', 'plat_ios', 'plat_tablet'],
+    url: 'https://last-zone-online-8pxc.onrender.com/',
+    repoUrl: 'https://github.com/shadow12145s/last-zone' as string | null,
+    websiteDomain: 'last-zone-online-8pxc.onrender.com',
+    faviconUrl: null,
+    availabilityStatus: 'PENDING_VERIFICATION',
+    launchMode: 'AUTO_FALLBACK',
+    iframePermitted: null as boolean | null,
+    lastHttpStatus: null as number | null,
+    robotsNote: 'robots.txt disallows automated metadata fetching (Disallow: /); verify iframe visually or use External Launch.',
+    verifiedAt: null as string | null,
   },
 ];
 
@@ -266,9 +271,9 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
   );
   const insertUrl = db.prepare(
     `INSERT OR IGNORE INTO game_urls (
-      id, game_id, original_url, embed_url, external_url, hosted_entry_url, website_domain,
+      id, game_id, original_url, embed_url, external_url, hosted_entry_url, repo_url, website_domain,
       iframe_permitted, last_http_status, robots_note, last_checked_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?)`
+    ) VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)`
   );
   const insertVersion = db.prepare(
     `INSERT OR IGNORE INTO game_versions (id, game_id, version, changelog, is_active, is_hosted, created_at)
@@ -311,6 +316,7 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
       g.url,
       g.url,
       g.url,
+      g.repoUrl,
       g.websiteDomain,
       g.iframePermitted === null ? null : g.iframePermitted ? 1 : 0,
       g.lastHttpStatus,
@@ -319,10 +325,10 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
       ts
     );
 
-    // Upgrade previously unconfigured seeded rows (local DB) without touching custom admin edits
+    // Upgrade previously seeded rows without overwriting custom owner edits
     const existing = db
-      .prepare(`SELECT g.availability_status, u.original_url FROM games g LEFT JOIN game_urls u ON u.game_id = g.id WHERE g.id = ?`)
-      .get(g.id) as { availability_status?: string; original_url?: string | null } | undefined;
+      .prepare(`SELECT g.availability_status, u.original_url, u.repo_url FROM games g LEFT JOIN game_urls u ON u.game_id = g.id WHERE g.id = ?`)
+      .get(g.id) as { availability_status?: string; original_url?: string | null; repo_url?: string | null } | undefined;
     if (existing && existing.availability_status === 'PENDING_URL' && !existing.original_url) {
       db.prepare(
         `UPDATE games SET slug = ?, title = ?, short_description = ?, description = ?, game_type = ?,
@@ -347,13 +353,14 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
         g.id
       );
       db.prepare(
-        `UPDATE game_urls SET original_url = ?, embed_url = ?, external_url = ?, website_domain = ?,
+        `UPDATE game_urls SET original_url = ?, embed_url = ?, external_url = ?, repo_url = ?, website_domain = ?,
            iframe_permitted = ?, last_http_status = ?, robots_note = ?, last_checked_at = ?, updated_at = ?
          WHERE game_id = ?`
       ).run(
         g.url,
         g.url,
         g.url,
+        g.repoUrl,
         g.websiteDomain,
         g.iframePermitted === null ? null : g.iframePermitted ? 1 : 0,
         g.lastHttpStatus,
@@ -362,6 +369,13 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
         ts,
         g.id
       );
+    } else if (existing && !existing.repo_url && g.repoUrl) {
+      db.prepare(
+        `UPDATE game_urls SET repo_url = ?, updated_at = ? WHERE game_id = ? AND repo_url IS NULL`
+      ).run(g.repoUrl, ts, g.id);
+      db.prepare(
+        `UPDATE games SET short_description = ?, description = ?, tags = ?, updated_at = ? WHERE id = ?`
+      ).run(g.shortDescription, g.description, JSON.stringify(g.tags), ts, g.id);
     }
 
     insertVersion.run(`ver_${g.id.replace(/^game_/, '')}_1_0_0`, g.id, ts);

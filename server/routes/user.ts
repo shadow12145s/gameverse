@@ -19,7 +19,7 @@ export async function handleUserRoutes(
     const favRows = db
       .prepare(
         `SELECT g.*, c.id AS cat_id, c.slug AS cat_slug, c.name AS cat_name, c.accent_color AS cat_accent,
-                u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.website_domain,
+                u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.repo_url, u.website_domain,
                 u.iframe_permitted, u.x_frame_options, u.csp_frame_ancestors, u.last_http_status,
                 u.last_check_error, u.last_checked_at, u.robots_note,
                 EXISTS(SELECT 1 FROM game_versions gv WHERE gv.game_id = g.id AND gv.is_hosted = 1) AS has_hosted
@@ -35,7 +35,7 @@ export async function handleUserRoutes(
     const recentRows = db
       .prepare(
         `SELECT g.*, c.id AS cat_id, c.slug AS cat_slug, c.name AS cat_name, c.accent_color AS cat_accent,
-                u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.website_domain,
+                u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.repo_url, u.website_domain,
                 u.iframe_permitted, u.x_frame_options, u.csp_frame_ancestors, u.last_http_status,
                 u.last_check_error, u.last_checked_at, u.robots_note,
                 EXISTS(SELECT 1 FROM game_versions gv WHERE gv.game_id = g.id AND gv.is_hosted = 1) AS has_hosted,
@@ -108,7 +108,7 @@ export async function handleUserRoutes(
     const rows = db
       .prepare(
         `SELECT g.*, c.id AS cat_id, c.slug AS cat_slug, c.name AS cat_name, c.accent_color AS cat_accent,
-                u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.website_domain,
+                u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.repo_url, u.website_domain,
                 u.iframe_permitted, u.x_frame_options, u.csp_frame_ancestors, u.last_http_status,
                 u.last_check_error, u.last_checked_at, u.robots_note,
                 EXISTS(SELECT 1 FROM game_versions gv WHERE gv.game_id = g.id AND gv.is_hosted = 1) AS has_hosted

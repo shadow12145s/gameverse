@@ -9,6 +9,7 @@ RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
 COPY tsconfig.json tsconfig.server.json vite.config.ts tailwind.config.ts postcss.config.js index.html ./
+COPY public ./public
 COPY src ./src
 COPY server ./server
 RUN pnpm run build

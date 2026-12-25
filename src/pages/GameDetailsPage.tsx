@@ -4,6 +4,7 @@ import {
   Play,
   ExternalLink,
   Download,
+  Github,
   Heart,
   Star,
   Flag,
@@ -208,6 +209,17 @@ export function GameDetailsPage() {
                 Original Site
               </a>
             )}
+            {game.urls.repoUrl && (
+              <a
+                href={game.urls.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gv-btn-secondary py-3 hover:border-violet-400/60 hover:text-violet-200"
+              >
+                <Github className="h-4 w-4" />
+                GitHub Source
+              </a>
+            )}
             {game.hasDownloadablePackage && (
               <a href={`/api/games/${game.slug}/download`} className="gv-btn-secondary py-3">
                 <Download className="h-4 w-4" />
@@ -406,6 +418,21 @@ export function GameDetailsPage() {
                 <div className="flex justify-between gap-3">
                   <dt className="flex items-center gap-1 text-gv-subtle"><Globe className="h-3.5 w-3.5" /> Domain</dt>
                   <dd className="truncate font-mono text-cyan-300">{game.urls.websiteDomain}</dd>
+                </div>
+              )}
+              {game.urls.repoUrl && (
+                <div className="flex justify-between gap-3">
+                  <dt className="flex items-center gap-1 text-gv-subtle"><Github className="h-3.5 w-3.5" /> GitHub</dt>
+                  <dd className="truncate font-mono">
+                    <a
+                      href={game.urls.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-violet-300 hover:underline"
+                    >
+                      {game.urls.repoUrl.replace(/^https:\/\/github\.com\//, '')}
+                    </a>
+                  </dd>
                 </div>
               )}
               <div className="flex justify-between gap-3">

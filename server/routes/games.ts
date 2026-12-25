@@ -138,9 +138,12 @@ export async function handlePublicRoutes(
     const stats = db
       .prepare(
         `SELECT COUNT(*) AS published_count,
-                SUM(CASE WHEN availability_status = 'VERIFIED_LIVE' OR availability_status = 'FRAME_BLOCKED_EXTERNAL_ONLY' THEN 1 ELSE 0 END) AS live_count,
-                SUM(play_count) AS total_plays
-         FROM games WHERE publish_status = 'PUBLISHED'`
+                SUM(CASE WHEN g.availability_status = 'VERIFIED_LIVE' OR g.availability_status = 'FRAME_BLOCKED_EXTERNAL_ONLY' THEN 1 ELSE 0 END) AS live_count,
+                SUM(CASE WHEN u.repo_url IS NOT NULL AND u.repo_url != '' THEN 1 ELSE 0 END) AS repo_count,
+                SUM(g.play_count) AS total_plays
+         FROM games g
+         LEFT JOIN game_urls u ON u.game_id = g.id
+         WHERE g.publish_status = 'PUBLISHED'`
       )
       .get();
 
@@ -154,6 +157,7 @@ export async function handlePublicRoutes(
       stats: {
         publishedGames: Number(stats?.published_count || 0),
         liveGames: Number(stats?.live_count || 0),
+        repoCount: Number(stats?.repo_count || 0),
         totalPlays: Number(stats?.total_plays || 0),
       },
     });

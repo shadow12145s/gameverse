@@ -37,6 +37,7 @@ export interface GameDTO {
     embedUrl: string | null;
     externalUrl: string | null;
     hostedEntryUrl: string | null;
+    repoUrl: string | null;
     websiteDomain: string | null;
     iframePermitted: boolean | null;
     xFrameOptions: string | null;
@@ -57,7 +58,7 @@ export interface GameDTO {
 const BASE_SELECT = `
   SELECT g.*,
          c.id AS cat_id, c.slug AS cat_slug, c.name AS cat_name, c.accent_color AS cat_accent,
-         u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.website_domain,
+         u.original_url, u.embed_url, u.external_url, u.hosted_entry_url, u.repo_url, u.website_domain,
          u.iframe_permitted, u.x_frame_options, u.csp_frame_ancestors, u.last_http_status,
          u.last_check_error, u.last_checked_at, u.robots_note,
          EXISTS(SELECT 1 FROM game_versions gv WHERE gv.game_id = g.id AND gv.is_hosted = 1) AS has_hosted
@@ -128,6 +129,7 @@ export function mapGameRows(db: DatabaseSync, rows: Record<string, unknown>[]): 
       embedUrl: r.embed_url ? String(r.embed_url) : null,
       externalUrl: r.external_url ? String(r.external_url) : null,
       hostedEntryUrl: r.hosted_entry_url ? String(r.hosted_entry_url) : null,
+      repoUrl: r.repo_url ? String(r.repo_url) : null,
       websiteDomain: r.website_domain ? String(r.website_domain) : null,
       iframePermitted:
         r.iframe_permitted === null || r.iframe_permitted === undefined ? null : Boolean(r.iframe_permitted),
@@ -225,7 +227,7 @@ export function queryGames(
     case 'recent':
     case 'newest':
     default:
-      orderBy = 'COALESCE(g.published_at, g.created_at) DESC, g.title ASC';
+      orderBy = `CASE g.availability_status WHEN 'VERIFIED_LIVE' THEN 0 WHEN 'FRAME_BLOCKED_EXTERNAL_ONLY' THEN 1 WHEN 'PENDING_VERIFICATION' THEN 2 WHEN 'PENDING_URL' THEN 3 ELSE 4 END, COALESCE(g.published_at, g.created_at) DESC, g.title ASC`;
       break;
   }
 

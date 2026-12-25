@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Gamepad2, LogIn, ShieldCheck } from 'lucide-react';
+import { LogIn, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -39,9 +39,11 @@ export function LoginPage() {
     <div className="mx-auto flex min-h-[72vh] max-w-md items-center px-4 py-12">
       <div className="gv-panel-elevated w-full p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-600 shadow-glow-cyan">
-            <Gamepad2 className="h-6 w-6 text-slate-950" />
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="GAMEVERSE Logo"
+            className="mx-auto h-16 w-16 rounded-2xl border border-cyan-400/50 object-cover object-top shadow-glow-cyan"
+          />
           <h1 className="mt-4 font-display text-2xl font-bold text-white">Sign in to GAMEVERSE</h1>
           <p className="mt-1 text-sm text-gv-muted">Access your library, reviews, or studio dashboard.</p>
         </div>

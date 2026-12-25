@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
-  Gamepad2,
   Search,
   Menu,
   X,
@@ -48,9 +47,11 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         {/* Brand */}
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 shadow-glow-cyan">
-            <Gamepad2 className="h-5 w-5 text-slate-950" />
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="GAMEVERSE Logo"
+            className="h-9 w-9 rounded-xl border border-cyan-400/50 object-cover object-top shadow-glow-cyan"
+          />
           <div className="flex flex-col leading-none">
             <span className="font-display text-lg font-bold tracking-wider text-white">
               GAME<span className="text-cyan-400">VERSE</span>

@@ -100,6 +100,7 @@ export function AdminDashboardPage() {
   const [editShortDesc, setEditShortDesc] = useState('');
   const [editDesc, setEditDesc] = useState('');
   const [editUrl, setEditUrl] = useState('');
+  const [editRepoUrl, setEditRepoUrl] = useState('');
   const [editThumb, setEditThumb] = useState('');
   const [editCatId, setEditCatId] = useState('');
   const [editLaunchMode, setEditLaunchMode] = useState<LaunchMode>('AUTO_FALLBACK');
@@ -116,6 +117,7 @@ export function AdminDashboardPage() {
     setEditShortDesc(g.shortDescription);
     setEditDesc(g.description);
     setEditUrl(g.urls.originalUrl || g.urls.externalUrl || '');
+    setEditRepoUrl(g.urls.repoUrl || '');
     setEditThumb(g.thumbnailUrl || '');
     setEditCatId(g.category.id);
     setEditLaunchMode(g.launchMode);
@@ -190,6 +192,7 @@ export function AdminDashboardPage() {
           originalUrl: editUrl.trim() || null,
           embedUrl: editUrl.trim() || null,
           externalUrl: editUrl.trim() || null,
+          repoUrl: editRepoUrl.trim() || null,
           thumbnailUrl: editThumb.trim() || null,
           launchMode: editLaunchMode,
           publishStatus: editPublishStatus,
@@ -781,6 +784,10 @@ export function AdminDashboardPage() {
             <div className="sm:col-span-2">
               <label className="gv-label">Live Game URL (leave empty if pending)</label>
               <input type="url" value={editUrl} onChange={(e) => setEditUrl(e.target.value)} placeholder="https://..." className="gv-input" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="gv-label">GitHub Repository URL (optional)</label>
+              <input type="url" value={editRepoUrl} onChange={(e) => setEditRepoUrl(e.target.value)} placeholder="https://github.com/owner/repo" className="gv-input" />
             </div>
             <div className="sm:col-span-2">
               <label className="gv-label">Thumbnail URL</label>

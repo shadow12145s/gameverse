@@ -118,6 +118,7 @@ CREATE TABLE IF NOT EXISTS game_urls (
   embed_url TEXT,
   external_url TEXT,
   hosted_entry_url TEXT,
+  repo_url TEXT,
   website_domain TEXT,
   iframe_permitted INTEGER,
   x_frame_options TEXT,

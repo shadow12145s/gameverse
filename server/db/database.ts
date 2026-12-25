@@ -14,6 +14,11 @@ export function getDb(overridePath?: string): DatabaseSync {
   }
   const db = new DatabaseSync(targetPath);
   db.exec(SCHEMA_SQL);
+  // Safe idempotent column migrations for existing databases
+  const urlCols = db.prepare(`PRAGMA table_info(game_urls)`).all();
+  if (!urlCols.some((c) => String(c.name) === 'repo_url')) {
+    db.exec(`ALTER TABLE game_urls ADD COLUMN repo_url TEXT`);
+  }
   if (!overridePath) {
     dbInstance = db;
   }

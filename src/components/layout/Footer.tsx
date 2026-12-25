@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Gamepad2, ShieldCheck } from 'lucide-react';
+import { Github, ShieldCheck } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -8,9 +8,11 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-1">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600">
-                <Gamepad2 className="h-5 w-5 text-slate-950" />
-              </div>
+              <img
+                src="/logo.jpg"
+                alt="GAMEVERSE Logo"
+                className="h-9 w-9 rounded-xl border border-cyan-400/50 object-cover object-top shadow-glow-cyan"
+              />
               <span className="font-display text-lg font-bold tracking-wider text-white">
                 GAME<span className="text-cyan-400">VERSE</span>
               </span>
@@ -19,9 +21,20 @@ export function Footer() {
               A full-stack browser game publishing, hosting, and distribution platform built for instant URL imports,
               sandboxed HTML5 hosting, and verified dual-mode launching.
             </p>
-            <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              SSRF · CSP · Sandbox Hardened
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                SSRF · CSP · Sandbox
+              </span>
+              <a
+                href="https://github.com/shadow12145s"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gv-border bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
+              >
+                <Github className="h-3.5 w-3.5" />
+                GitHub
+              </a>
             </div>
           </div>
 

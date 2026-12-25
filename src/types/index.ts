@@ -51,6 +51,7 @@ export interface GameUrls {
   embedUrl: string | null;
   externalUrl: string | null;
   hostedEntryUrl: string | null;
+  repoUrl: string | null;
   websiteDomain: string | null;
   iframePermitted: boolean | null;
   xFrameOptions: string | null;

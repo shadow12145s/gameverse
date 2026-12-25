@@ -230,6 +230,7 @@ model GameUrl {
   embedUrl            String?
   externalUrl         String?
   hostedEntryUrl      String?
+  repoUrl             String?
   websiteDomain       String?
   iframePermitted     Boolean?
   xFrameOptions       String?

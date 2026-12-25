@@ -94,6 +94,7 @@ const gamePayloadSchema = z.object({
   originalUrl: z.string().max(2048).nullable().optional(),
   embedUrl: z.string().max(2048).nullable().optional(),
   externalUrl: z.string().max(2048).nullable().optional(),
+  repoUrl: z.string().max(2048).nullable().optional(),
   iframePermitted: z.boolean().nullable().optional(),
   xFrameOptions: z.string().max(200).nullable().optional(),
   cspFrameAncestors: z.string().max(500).nullable().optional(),
@@ -317,6 +318,7 @@ export async function handleAdminRoutes(
     const cleanOrig = body.originalUrl?.trim() ? validateUrlSyntax(body.originalUrl.trim()).toString() : null;
     const cleanEmbed = body.embedUrl?.trim() ? validateUrlSyntax(body.embedUrl.trim()).toString() : cleanOrig;
     const cleanExt = body.externalUrl?.trim() ? validateUrlSyntax(body.externalUrl.trim()).toString() : cleanOrig;
+    const cleanRepo = body.repoUrl?.trim() ? validateUrlSyntax(body.repoUrl.trim()).toString() : null;
 
     if (body.thumbnailUrl && !isSafeHttpOrRelativeUrl(body.thumbnailUrl)) {
       throw new HttpError(400, 'Thumbnail URL must use HTTP(S) or a local path.');
@@ -384,15 +386,16 @@ export async function handleAdminRoutes(
 
     db.prepare(
       `INSERT INTO game_urls (
-        id, game_id, original_url, embed_url, external_url, website_domain,
+        id, game_id, original_url, embed_url, external_url, repo_url, website_domain,
         iframe_permitted, x_frame_options, csp_frame_ancestors, robots_note, last_checked_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).run(
       newId('url'),
       gameId,
       cleanOrig,
       cleanEmbed,
       cleanExt,
+      cleanRepo,
       websiteDomain,
       body.iframePermitted === null || body.iframePermitted === undefined ? null : body.iframePermitted ? 1 : 0,
       body.xFrameOptions ?? null,
@@ -472,6 +475,14 @@ export async function handleAdminRoutes(
         : urlRow?.external_url
           ? String(urlRow.external_url)
           : origUrl;
+    const repoUrl =
+      body.repoUrl !== undefined
+        ? body.repoUrl?.trim()
+          ? validateUrlSyntax(body.repoUrl.trim()).toString()
+          : null
+        : urlRow?.repo_url
+          ? String(urlRow.repo_url)
+          : null;
     const hostedEntry = urlRow?.hosted_entry_url ? String(urlRow.hosted_entry_url) : null;
 
     if (body.thumbnailUrl && !isSafeHttpOrRelativeUrl(body.thumbnailUrl)) {
@@ -544,13 +555,14 @@ export async function handleAdminRoutes(
     if (urlRow) {
       db.prepare(
         `UPDATE game_urls SET
-           original_url = ?, embed_url = ?, external_url = ?, website_domain = ?,
+           original_url = ?, embed_url = ?, external_url = ?, repo_url = ?, website_domain = ?,
            iframe_permitted = ?, x_frame_options = ?, csp_frame_ancestors = ?, updated_at = ?
          WHERE game_id = ?`
       ).run(
         origUrl,
         embedUrl,
         extUrl,
+        repoUrl,
         domain,
         nextIframePermitted === null ? null : nextIframePermitted ? 1 : 0,
         body.xFrameOptions !== undefined ? body.xFrameOptions : urlRow.x_frame_options,
@@ -560,9 +572,9 @@ export async function handleAdminRoutes(
       );
     } else {
       db.prepare(
-        `INSERT INTO game_urls (id, game_id, original_url, embed_url, external_url, website_domain, iframe_permitted, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-      ).run(newId('url'), gameId, origUrl, embedUrl, extUrl, domain, nextIframePermitted === null ? null : nextIframePermitted ? 1 : 0, ts);
+        `INSERT INTO game_urls (id, game_id, original_url, embed_url, external_url, repo_url, website_domain, iframe_permitted, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).run(newId('url'), gameId, origUrl, embedUrl, extUrl, repoUrl, domain, nextIframePermitted === null ? null : nextIframePermitted ? 1 : 0, ts);
     }
 
     if (body.platformIds) {

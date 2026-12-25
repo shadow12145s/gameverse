@@ -49,6 +49,7 @@ export function AddGamePage() {
   const [thumbnailUrl, setThumbnailUrl] = useState('');
   const [faviconUrl, setFaviconUrl] = useState('');
   const [gameUrl, setGameUrl] = useState('');
+  const [repoUrl, setRepoUrl] = useState('');
   const [launchMode, setLaunchMode] = useState<LaunchMode>('AUTO_FALLBACK');
   const [controls, setControls] = useState('');
   const [tags, setTags] = useState('');
@@ -172,6 +173,7 @@ export function AddGamePage() {
       originalUrl: gameUrl.trim() || null,
       embedUrl: gameUrl.trim() || null,
       externalUrl: gameUrl.trim() || null,
+      repoUrl: repoUrl.trim() || ghUrl.trim() || null,
       iframePermitted: metaResult ? metaResult.iframePermitted : null,
       xFrameOptions: metaResult ? metaResult.xFrameOptions : null,
       cspFrameAncestors: metaResult ? metaResult.cspFrameAncestors : null,
@@ -534,16 +536,28 @@ export function AddGamePage() {
               </div>
 
               {(tab === 'url' || tab === 'manual') && (
-                <div className="sm:col-span-2">
-                  <label className="gv-label">Game URL {tab === 'url' ? '(HTTPS Recommended)' : '(Optional)'}</label>
-                  <input
-                    type="url"
-                    value={gameUrl}
-                    onChange={(e) => setGameUrl(e.target.value)}
-                    placeholder="https://..."
-                    className="gv-input"
-                  />
-                </div>
+                <>
+                  <div className="sm:col-span-2">
+                    <label className="gv-label">Game URL {tab === 'url' ? '(HTTPS Recommended)' : '(Optional)'}</label>
+                    <input
+                      type="url"
+                      value={gameUrl}
+                      onChange={(e) => setGameUrl(e.target.value)}
+                      placeholder="https://..."
+                      className="gv-input"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="gv-label">GitHub Repository URL (Optional)</label>
+                    <input
+                      type="url"
+                      value={repoUrl}
+                      onChange={(e) => setRepoUrl(e.target.value)}
+                      placeholder="https://github.com/owner/repo"
+                      className="gv-input"
+                    />
+                  </div>
+                </>
               )}
 
               <div>

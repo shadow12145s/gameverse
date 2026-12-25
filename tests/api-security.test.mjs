@@ -287,17 +287,19 @@ describe('GAMEVERSE v2.0 Full HTTP API & Database Persistence E2E', () => {
     assert.ok(res.headers.get('content-security-policy'));
 
     const expected = [
-      ['LAST ZONE', 'https://last-zone-online-8pxc.onrender.com/', 'PENDING_VERIFICATION'],
-      ['PIXEL KOMBAT 3', 'https://shadow12145s.github.io/pixel-kombat-3/editions/', 'VERIFIED_LIVE'],
-      ['VELOCITY RUSH', 'https://velocity-rush-cg55.onrender.com/', 'VERIFIED_LIVE'],
-      ['SNOW BROS', 'https://snow-bros-arcade-sg-y6ia.onrender.com/', 'VERIFIED_LIVE'],
+      ['LAST ZONE', 'https://last-zone-online-8pxc.onrender.com/', 'https://github.com/shadow12145s/last-zone', 'PENDING_VERIFICATION'],
+      ['PIXEL KOMBAT 3', 'https://shadow12145s.github.io/pixel-kombat-3/editions/', 'https://github.com/shadow12145s/pixel-kombat-3', 'VERIFIED_LIVE'],
+      ['VELOCITY RUSH', 'https://velocity-rush-cg55.onrender.com/', 'https://github.com/shadow12145s/velocity-rush', 'VERIFIED_LIVE'],
+      ['SNOW BROS', 'https://snow-bros-arcade-sg-y6ia.onrender.com/', null, 'VERIFIED_LIVE'],
     ];
-    for (const [title, url, status] of expected) {
+    for (const [title, url, repoUrl, status] of expected) {
       const g = res.data.all.find((x) => x.title === title);
       assert.ok(g, `Missing seeded game: ${title}`);
       assert.equal(g.urls.originalUrl, url);
+      assert.equal(g.urls.repoUrl, repoUrl);
       assert.equal(g.availabilityStatus, status);
     }
+    assert.equal(res.data.stats.repoCount, 3);
 
     // Play session works for verified live game
     const playLive = await client.request('POST', '/api/games/pixel-kombat-3/play', {

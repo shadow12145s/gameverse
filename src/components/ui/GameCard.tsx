@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, Info, Star, Clock } from 'lucide-react';
+import { Play, Info, Star, Clock, Github } from 'lucide-react';
 import type { Game } from '../../types';
 import { hasConfiguredPlayUrl } from '../../lib/format';
 import { GameArt } from './GameArt';
@@ -73,6 +73,18 @@ export function GameCard({ game, index = 0 }: { game: Game; index?: number }) {
             <Info className="h-3.5 w-3.5" />
             Details
           </Link>
+          {game.urls.repoUrl && (
+            <a
+              href={game.urls.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gv-btn-secondary px-2.5 py-2 text-xs text-slate-200 hover:border-violet-400/60 hover:text-violet-200"
+              title="View Source on GitHub"
+              aria-label={`${game.title} GitHub repository`}
+            >
+              <Github className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
       </div>
     </motion.article>
