@@ -6,6 +6,8 @@ services:
     name: gameverse-v2
     runtime: docker
     plan: free
+    rootDir: .
+    dockerContext: .
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeploy: true
