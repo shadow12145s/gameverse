@@ -76,6 +76,8 @@ const INITIAL_GAMES = [
     repoUrl: 'https://github.com/shadow12145s/pixel-kombat-3' as string | null,
     websiteDomain: 'shadow12145s.github.io',
     faviconUrl: 'https://shadow12145s.github.io/favicon.ico',
+    thumbnailUrl: '/banners/pixel-kombat-3.jpg',
+    bannerUrl: '/banners/pixel-kombat-3.jpg',
     availabilityStatus: 'VERIFIED_LIVE',
     launchMode: 'AUTO_FALLBACK',
     iframePermitted: true,
@@ -102,6 +104,8 @@ const INITIAL_GAMES = [
     repoUrl: 'https://github.com/shadow12145s/velocity-rush' as string | null,
     websiteDomain: 'velocity-rush-cg55.onrender.com',
     faviconUrl: 'https://velocity-rush-cg55.onrender.com/favicon.ico',
+    thumbnailUrl: '/banners/velocity-rush.jpg',
+    bannerUrl: '/banners/velocity-rush.jpg',
     availabilityStatus: 'VERIFIED_LIVE',
     launchMode: 'AUTO_FALLBACK',
     iframePermitted: true,
@@ -128,6 +132,8 @@ const INITIAL_GAMES = [
     repoUrl: null as string | null,
     websiteDomain: 'snow-bros-arcade-sg-y6ia.onrender.com',
     faviconUrl: 'https://snow-bros-arcade-sg-y6ia.onrender.com/favicon.ico',
+    thumbnailUrl: '/banners/snow-bros.jpg',
+    bannerUrl: '/banners/snow-bros.jpg',
     availabilityStatus: 'VERIFIED_LIVE',
     launchMode: 'AUTO_FALLBACK',
     iframePermitted: true,
@@ -154,6 +160,8 @@ const INITIAL_GAMES = [
     repoUrl: 'https://github.com/shadow12145s/last-zone' as string | null,
     websiteDomain: 'last-zone-online-8pxc.onrender.com',
     faviconUrl: null,
+    thumbnailUrl: '/banners/last-zone.jpg',
+    bannerUrl: '/banners/last-zone.jpg',
     availabilityStatus: 'PENDING_VERIFICATION',
     launchMode: 'AUTO_FALLBACK',
     iframePermitted: null as boolean | null,
@@ -266,8 +274,8 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
     `INSERT OR IGNORE INTO games (
       id, slug, title, short_description, description, game_type, developer_name, owner_id, category_id,
       source_type, publish_status, availability_status, launch_mode, is_featured, is_trending,
-      favicon_url, controls, tags, current_version, last_verified_at, published_at, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'URL', 'PUBLISHED', ?, ?, ?, ?, ?, ?, ?, '1.0.0', ?, ?, ?, ?)`
+      thumbnail_url, banner_url, favicon_url, controls, tags, current_version, last_verified_at, published_at, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'URL', 'PUBLISHED', ?, ?, ?, ?, ?, ?, ?, ?, ?, '1.0.0', ?, ?, ?, ?)`
   );
   const insertUrl = db.prepare(
     `INSERT OR IGNORE INTO game_urls (
@@ -302,6 +310,8 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
       g.launchMode,
       g.isFeatured,
       g.isTrending,
+      g.thumbnailUrl,
+      g.bannerUrl,
       g.faviconUrl,
       g.controls,
       JSON.stringify(g.tags),
@@ -327,8 +337,19 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
 
     // Upgrade previously seeded rows without overwriting custom owner edits
     const existing = db
-      .prepare(`SELECT g.availability_status, u.original_url, u.repo_url FROM games g LEFT JOIN game_urls u ON u.game_id = g.id WHERE g.id = ?`)
-      .get(g.id) as { availability_status?: string; original_url?: string | null; repo_url?: string | null } | undefined;
+      .prepare(`SELECT g.availability_status, g.thumbnail_url, g.banner_url, u.original_url, u.repo_url FROM games g LEFT JOIN game_urls u ON u.game_id = g.id WHERE g.id = ?`)
+      .get(g.id) as {
+        availability_status?: string;
+        thumbnail_url?: string | null;
+        banner_url?: string | null;
+        original_url?: string | null;
+        repo_url?: string | null;
+      } | undefined;
+    if (existing && (!existing.thumbnail_url || !existing.banner_url)) {
+      db.prepare(
+        `UPDATE games SET thumbnail_url = COALESCE(thumbnail_url, ?), banner_url = COALESCE(banner_url, ?), updated_at = ? WHERE id = ?`
+      ).run(g.thumbnailUrl, g.bannerUrl, ts, g.id);
+    }
     if (existing && existing.availability_status === 'PENDING_URL' && !existing.original_url) {
       db.prepare(
         `UPDATE games SET slug = ?, title = ?, short_description = ?, description = ?, game_type = ?,
