@@ -51,10 +51,9 @@ const PLATFORMS = [
   { id: 'plat_tablet', slug: 'tablet', name: 'Tablet', icon: 'Tablet' },
 ];
 
-// Initial 4 game listings — configured with the owner-provided live URLs & real GitHub repos from shadow12145s.
+// Initial game listings — configured with the owner-provided live URLs & real GitHub repos from shadow12145s.
 // Metadata & iframe header verdicts come strictly from live server-side checks:
-// - PIXEL KOMBAT 3, VELOCITY RUSH, SNOW BROS returned HTTP 200 with no frame-blocking headers.
-// - LAST ZONE declares `User-agent: * / Disallow: /` in robots.txt, so automated fetch was skipped honestly.
+// - All 5 games (including LAST ZONE on Cloudflare Pages) returned HTTP 200 with no frame-blocking headers.
 // - Snow Bros GitHub repo is NOT present under shadow12145s, so repoUrl stays null (never invented).
 const INITIAL_GAMES = [
   {
@@ -147,7 +146,7 @@ const INITIAL_GAMES = [
     title: 'LAST ZONE',
     shortDescription: 'Playable 3D Battle Royale on Veyron Island (Three.js + Rapier 3D + Vite).',
     description:
-      'LAST ZONE V1.0 — Playable 3D Battle Royale on Veyron Island built with Three.js, Rapier 3D, and Vite. Its robots.txt specifies Disallow: /, so automated metadata scraping was skipped to respect site policy. Players can launch via the player screen or open the original website directly.',
+      'LAST ZONE V1.0 — Playable 3D Battle Royale on Veyron Island built with Three.js, Rapier 3D, and Vite. Hosted on Cloudflare Pages with HTTP 200 and no X-Frame-Options or CSP frame-ancestors restrictions detected; online multiplayer connects to the Render backend automatically.',
     gameType: '3D Action',
     categorySlug: 'battle-royale',
     developerName: 'GAMEVERSE Studio',
@@ -156,18 +155,18 @@ const INITIAL_GAMES = [
     tags: ['3D Action', 'Battle Royale', 'Three.js', 'Rapier 3D'],
     controls: 'Keyboard & mouse on desktop; touch controls where supported by the game.',
     platforms: ['plat_desktop', 'plat_android', 'plat_ios', 'plat_tablet'],
-    url: 'https://last-zone-online-8pxc.onrender.com/',
+    url: 'https://last-zone.pages.dev/',
     repoUrl: 'https://github.com/shadow12145s/last-zone' as string | null,
-    websiteDomain: 'last-zone-online-8pxc.onrender.com',
+    websiteDomain: 'last-zone.pages.dev',
     faviconUrl: null,
     thumbnailUrl: '/banners/last-zone.jpg',
     bannerUrl: '/banners/last-zone.jpg',
-    availabilityStatus: 'PENDING_VERIFICATION',
+    availabilityStatus: 'VERIFIED_LIVE',
     launchMode: 'AUTO_FALLBACK',
-    iframePermitted: null as boolean | null,
-    lastHttpStatus: null as number | null,
-    robotsNote: 'robots.txt disallows automated metadata fetching (Disallow: /); verify iframe visually or use External Launch.',
-    verifiedAt: null as string | null,
+    iframePermitted: true as boolean | null,
+    lastHttpStatus: 200 as number | null,
+    robotsNote: 'No robots.txt blocking; HTTP 200 with no X-Frame-Options or CSP frame-ancestors restrictions.',
+    verifiedAt: '2026-12-25T21:49:06.000Z' as string | null,
   },
   {
     id: 'game_contra_classic',
@@ -425,6 +424,33 @@ export function seedDatabase(db: DatabaseSync, options?: { adminPasswordOverride
       db.prepare(
         `UPDATE games SET short_description = ?, description = ?, tags = ?, updated_at = ? WHERE id = ?`
       ).run(g.shortDescription, g.description, JSON.stringify(g.tags), ts, g.id);
+    }
+
+    // Migrate default LAST ZONE Render URL to the Cloudflare Pages deployment
+    if (
+      existing &&
+      g.id === 'game_last_zone' &&
+      existing.original_url === 'https://last-zone-online-8pxc.onrender.com/'
+    ) {
+      db.prepare(
+        `UPDATE games SET description = ?, availability_status = ?, last_verified_at = ?, updated_at = ? WHERE id = ?`
+      ).run(g.description, g.availabilityStatus, g.verifiedAt, ts, g.id);
+      db.prepare(
+        `UPDATE game_urls SET original_url = ?, embed_url = ?, external_url = ?, website_domain = ?,
+           iframe_permitted = ?, last_http_status = ?, robots_note = ?, last_checked_at = ?, updated_at = ?
+         WHERE game_id = ?`
+      ).run(
+        g.url,
+        g.url,
+        g.url,
+        g.websiteDomain,
+        g.iframePermitted === null ? null : g.iframePermitted ? 1 : 0,
+        g.lastHttpStatus,
+        g.robotsNote,
+        g.verifiedAt,
+        ts,
+        g.id
+      );
     }
 
     insertVersion.run(`ver_${g.id.replace(/^game_/, '')}_1_0_0`, g.id, ts);
