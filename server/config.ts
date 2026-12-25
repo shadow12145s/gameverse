@@ -48,9 +48,22 @@ if (isProd && generatedEphemeralSecret) {
 }
 
 const renderExternalUrl = (process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, '');
-const defaultAppOrigin = (process.env.APP_ORIGIN || renderExternalUrl || 'http://localhost:5173').replace(/\/+$/, '');
+const railwayPublicDomain = (process.env.RAILWAY_PUBLIC_DOMAIN || '')
+  .trim()
+  .replace(/^https?:\/\//, '')
+  .replace(/\/+$/, '');
+const railwayExternalUrl = railwayPublicDomain ? `https://${railwayPublicDomain}` : '';
+const defaultAppOrigin = (
+  process.env.APP_ORIGIN ||
+  renderExternalUrl ||
+  railwayExternalUrl ||
+  'http://localhost:5173'
+).replace(/\/+$/, '');
 const defaultHost =
-  process.env.HOST || (process.env.RENDER === 'true' || isProd ? '0.0.0.0' : '127.0.0.1');
+  process.env.HOST ||
+  (process.env.RENDER === 'true' || Boolean(process.env.RAILWAY_ENVIRONMENT) || isProd
+    ? '0.0.0.0'
+    : '127.0.0.1');
 
 export const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -62,6 +75,7 @@ export const config = {
     [
       defaultAppOrigin,
       renderExternalUrl,
+      railwayExternalUrl,
       'http://localhost:5173',
       'http://127.0.0.1:5173',
       `http://localhost:${intEnv('PORT', 4000)}`,
