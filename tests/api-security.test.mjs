@@ -291,6 +291,7 @@ describe('GAMEVERSE v2.0 Full HTTP API & Database Persistence E2E', () => {
       ['PIXEL KOMBAT 3', 'https://shadow12145s.github.io/pixel-kombat-3/editions/', 'https://github.com/shadow12145s/pixel-kombat-3', 'VERIFIED_LIVE'],
       ['VELOCITY RUSH', 'https://velocity-rush-cg55.onrender.com/', 'https://github.com/shadow12145s/velocity-rush', 'VERIFIED_LIVE'],
       ['SNOW BROS', 'https://snow-bros-arcade-sg-y6ia.onrender.com/', null, 'VERIFIED_LIVE'],
+      ['BRAWL ARENA', 'https://github.com/shadow12145s/brawl-arena-android/releases/download/v1.2.0/brawl_arena_release.apk', 'https://github.com/shadow12145s/brawl-arena-android', 'VERIFIED_LIVE'],
     ];
     for (const [title, url, repoUrl, status] of expected) {
       const g = res.data.all.find((x) => x.title === title);
@@ -299,7 +300,7 @@ describe('GAMEVERSE v2.0 Full HTTP API & Database Persistence E2E', () => {
       assert.equal(g.urls.repoUrl, repoUrl);
       assert.equal(g.availabilityStatus, status);
     }
-    assert.equal(res.data.stats.repoCount, 3);
+    assert.equal(res.data.stats.repoCount, 4);
 
     // Play session works for verified live game
     const playLive = await client.request('POST', '/api/games/pixel-kombat-3/play', {
